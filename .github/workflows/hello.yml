@@ -4,4 +4,4 @@ jobs:
   greet:
     runs-on: ubuntu-latest
     steps:
-         run: echo "Hello Nivi"
+      -run: echo "Hello Nivi"
