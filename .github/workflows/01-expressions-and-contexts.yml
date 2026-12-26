@@ -1,0 +1,27 @@
+name: "Session 03 - Expressions and Contexts"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  inspect-contexts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display event and repository information
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Actor: ${{ github.actor }}"
+          echo "Branch: ${{ github.ref_name }}"
+
+      - name: Display runner information
+        run: |
+          echo "Runner OS: ${{ runner.os }}"
+          echo "Runner architecture: ${{ runner.arch }}"
+          echo "Job ID: ${{ github.job }}"
+
+      - name: Run only on the main branch
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: echo "This workflow is running on the main branch."
